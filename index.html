@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Data Dashboard — Examen Final</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">N</span>
+      <div>
+        <h1>Netflix Analytics Dashboard</h1>
+        <p class="subtitle">Minería de Datos e Inteligencia de Negocios — Examen Final Parte I</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="file-btn" for="csvFileInput">
+        Cargar CSV
+      </label>
+      <input type="file" id="csvFileInput" accept=".csv" hidden />
+      <span id="fileStatus" class="status-pill">Esperando archivo CSV...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="dropZone" class="drop-zone">
+      <p>Arrastra aquí tu archivo <strong>CSV</strong> o haz clic en <strong>Cargar CSV</strong> arriba.</p>
+    </section>
+
+    <section id="dashboardContent" class="dashboard hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total de Títulos</span>
+          <strong id="kpiTotal" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Películas (Movies)</span>
+          <strong id="kpiMovies" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Series (TV Shows)</span>
+          <strong id="kpiSeries" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Directores Únicos</span>
+          <strong id="kpiDirectors" class="kpi-value">0</strong>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card wide">
+          <div class="chart-header">
+            <h2>1. Top 10 Directores con Más Películas / Series en Netflix</h2>
+            <span class="badge">Top 10</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="directorsChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2>2. Comparativa: Series vs Películas</h2>
+            <span class="badge">Distribución</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="typeChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2>3. Top 5 Clasificaciones (listed_in) con Más Títulos</h2>
+            <span class="badge">Top 5</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="genresChart"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
